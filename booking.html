@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Luxury Life - Explore Our Hotels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="booking.css">
+    <script src="booking.js"></script>
+    <link rel="shortcut icon" href="titlelogo.png" type="image/x-icon" />
+
+    <style>
+        .fade-out {
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find Your Dream Stay</h1>
+            <p>Discover luxury hotels in your favorite destinations</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <div class="container">
+        <div class="booking-form">
+            <h2 class="form-title">Search Hotel Locations</h2>
+            <form id="locationForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <div class="section-title"><span>🌴Dream Vacation Destinations🌊</span></div>
+                        <div class="location-checkboxes">
+                            <label><input type="checkbox" name="location" value="Digha">Digha</label>
+                            <label><input type="checkbox" name="location" value="Mumbai">Mumbai</label>
+                            <label><input type="checkbox" name="location" value="Puri">Puri</label>
+                            <label><input type="checkbox" name="location" value="Goa">Goa</label>
+                            <label><input type="checkbox" name="location" value="Maldives">Maldives</label>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Popular Hotels -->
+    <section class="popular-hotels" id="allHotels">
+        <div class="container">
+            <h2 class="section-title">Our Hotels</h2>
+            <div class="hotels-grid">
+
+                <!-- Digha Hotels -->
+                <div class="hotel-card" data-id="digha-1" data-location="Digha">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/1200x/d5/4f/16/d54f165565fd033a1585e6f9e171f9ce.jpg"
+                            alt="Hotel Luxury Life">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Digha</div>
+                        <div class="hotel-price">₹1500 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Mumbai Hotels -->
+                <div class="hotel-card" data-id="mumbai-1" data-location="Mumbai">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/35/a4/ad/35a4ad5bbeff118e4db4ccb47afb0929.jpg"
+                            alt="Hotel Luxury Life">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Mumbai</div>
+                        <div class="hotel-price">₹3500 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Puri Hotels -->
+                <div class="hotel-card" data-id="puri-1" data-location="Puri">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/ed/51/76/ed5176a4c939e3721205d54bc69796e1.jpg " alt="Hotel
+                            Luxury Life">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Puri</div>
+                        <div class="hotel-price">₹2000 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Goa Hotels -->
+                <div class="hotel-card" data-id="goa-1" data-location="Goa">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/45/bf/ac/45bfacc45f728b979dbcc3ab38e5e313.jpg"
+                            alt="Golden Beach Luxury Resort">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> Goa Beachfront, Goa</div>
+                        <div class="hotel-price">₹3500 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Mumbai 2 -->
+                <div class="hotel-card" data-name="mumbai-2" data-location="Mumbai">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/56/ff/c2/56ffc25278f97a60b6ef4aef7e9ed901.jpg"
+                            alt="Hotel Marine Drive">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Mumbai</div>
+                        <div class="hotel-price">₹4000 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Maldives Hotels -->
+                <div class="hotel-card" data-id="maldives-1" data-location="Maldives">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/1200x/91/3b/01/913b0189825e4824e0e03ec579b3b2a5.jpg"
+                            alt="Ocean Waves Resort">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Maldives</div>
+                        <div class="hotel-price">₹5000 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="hotel-card" data-id="maldives-2" data-location="Maldives">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/2f/0b/0a/2f0b0ac3e758072e62c48032d3b26467.jpg"
+                            alt="Sunrise Beach Resort">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Maldives</div>
+                        <div class="hotel-price">₹4500 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="hotel-card" data-id="maldives-3" data-location="Maldives">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/1200x/ca/7f/e1/ca7fe1a89fc351cfd7956b289f071041.jpg"
+                            alt="Coral Reef Resort">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Maldives</div>
+                        <div class="hotel-price">₹5500 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Digha 2 -->
+                <div class="hotel-card" data-id="digha-2" data-location="Digha">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/1200x/60/1c/7e/601c7e86942ac616d2fd00ca4d1324c9.jpg"
+                            alt="Hotel Mountain Valley">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Digha</div>
+                        <div class="hotel-price">₹2000 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Goa 2 -->
+                <div class="hotel-card" data-id="goa-2" data-location="Goa">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/1200x/25/7a/20/257a20d96f4d8aca6128d4f38abfb19d.jpg">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Goa</div>
+                        <div class="hotel-price">₹3200 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Puri 2 -->
+                <div class="hotel-card" data-id="puri-2" data-location="Puri">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/f0/1e/af/f01eaf35509c6c83205be6da1f4151b6.jpg"
+                            alt="Hotel Sunset Valley">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Puri</div>
+                        <div class="hotel-price">₹2000 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Goa 3 -->
+                <div class="hotel-card" data-id="goa-3" data-location="Goa">
+                    <div class="hotel-image">
+                        <img src="https://i.pinimg.com/736x/78/12/22/7812222512c5adb1aef7d4f1e9c9a3b3.jpg"
+                            alt="Hotel Sunset Valley Goa">
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Hotel Luxury Life</h3>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i>Goa</div>
+                        <div class="hotel-price">₹3500 <span>per night</span></div>
+                        <a href="#" class="book-now">Book Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Structure -->
+    <div class="modal-overlay" id="hotelModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalHotelName">Hotel Luxury Life</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-gallery">
+                    <div class="gallery-main">
+                        <img id="mainImage"
+                            src="https://i.pinimg.com/1200x/41/ce/49/41ce493802c8bda1da72aa14db6c1199.jpg"
+                            alt="Hotel image">
+                    </div>
+                    <div class="gallery-thumbnails">
+                        <!-- Thumbnails will be added by JavaScript -->
+
+                    </div>
+                </div>
+
+                <div class="modal-details">
+                    <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> <span id="modalLocation"></span>
+                    </div>
+                    <div class="hotel-price" id="modalPrice"></div>
+                    <p class="hotel-description" id="modalDescription">Experience luxury at its finest with our premium
+                        accommodations. Enjoy stunning views, exceptional service, and all the amenities you need for a
+                        perfect stay.</p>
+
+                    <h4>Amenities</h4>
+                    <div class="amenities-list">
+                        <span class="amenity">Free WiFi</span>
+                        <span class="amenity">Swimming Pool</span>
+                        <span class="amenity">Spa</span>
+                        <span class="amenity">Restaurant</span>
+                        <span class="amenity">Air Conditioning</span>
+                        <span class="amenity">Room Service</span>
+                    </div>
+
+                    <div class="booking-form-modal">
+                        <h4>Book Your Stay</h4>
+                        <div class="form-group-modal">
+                            <label for="checkIn">Check-in Date</label>
+                            <input type="date" id="checkIn">
+                        </div>
+                        <div class="form-group-modal">
+                            <label for="checkOut">Check-out Date</label>
+                            <input type="date" id="checkOut">
+                        </div>
+                        <div class="form-group-modal">
+                            <label>Number of Guests</label>
+                            <div class="guest-counter">
+                                <button type="button" class="counter-btn" id="decreaseGuests">-</button>
+                                <span class="counter-value" id="guestCount">1</span>
+                                <button type="button" class="counter-btn" id="increaseGuests">+</button>
+                            </div>
+                        </div>
+                        <button type="button" class="confirm-booking" id="confirmBooking">Continue Booking</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

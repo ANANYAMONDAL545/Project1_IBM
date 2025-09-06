@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Booking Confirmed • Hotel Luxury Life</title>
+    <link rel="shortcut icon" href="titlelogo.png" type="image/x-icon" />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Add jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #2a6b7c;
+            --primary-light: #e8f4f8;
+            --secondary: #d4af37;
+            --secondary-light: #faf5e4;
+            --dark: #1a454f;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5fafb 0%, #e8f4f8 100%);
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            max-width: 720px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .08);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(-15deg);
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .icon {
+            font-size: 40px;
+            color: white;
+            animation: scaleUp 0.5s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-weight: 300;
+            font-size: 16px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .receipt {
+            background: var(--primary-light);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .receipt-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .receipt-title i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(42, 107, 124, 0.1);
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .row strong {
+            color: var(--dark);
+        }
+
+        .total-row {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed rgba(42, 107, 124, 0.2);
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(42, 107, 124, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(42, 107, 124, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .confirmation-code {
+            background: var(--secondary-light);
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code {
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--dark);
+        }
+
+        .help-text {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .help-text a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleUp {
+            0% {
+                transform: scale(0);
+            }
+
+            70% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card-header {
+                padding: 20px;
+            }
+
+            .card-body {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-circle">
+                <div class="icon"><i class="fas fa-check"></i></div>
+            </div>
+            <h1>Booking Confirmed</h1>
+            <p class="subtitle">Your luxury stay is reserved. A confirmation has been sent to your email.</p>
+        </div>
+
+        <div class="card-body">
+            <img id="hotelImage" class="hotel-image"
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Hotel image">
+
+            <div class="confirmation-code">
+                <span>Confirmation Code</span>
+                <span class="code" id="confirmationCode">HLXL984523</span>
+            </div>
+
+            <div class="receipt">
+                <div class="receipt-title">
+                    <i class="fas fa-receipt"></i>
+                    <span>Booking Details</span>
+                </div>
+
+                <div class="row">
+                    <span>Booking ID</span>
+                    <strong id="bId"></strong>
+                </div>
+                <div class="row">
+                    <span>Guest Name</span>
+                    <strong id="bName"></strong>
+                </div>
+                <div class="row">
+                    <span>Hotel</span>
+                    <strong id="bHotel"></strong>
+                </div>
+                <div class="row">
+                    <span>Location</span>
+                    <strong id="bLocation"></strong>
+                </div>
+                <div class="row">
+                    <span>Check-in</span>
+                    <strong id="checkIn"></strong>
+                </div>
+                <div class="row">
+                    <span>Check-out</span>
+                    <strong id="checkOut"></strong>
+                </div>
+                <div class="row">
+                    <span>Duration</span>
+                    <strong id="bDuration"></strong>
+                </div>
+                <div class="row">
+                    <span>Guests</span>
+                    <strong id="bGuests"></strong>
+                </div>
+                <div class="row">
+                    <span>Price per night</span>
+                    <strong id="bPrice"></strong>
+                </div>
+                <div class="row total-row">
+                    <span>Total Amount</span>
+                    <strong id="bTotal"></strong>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="downloadBtn" class="btn btn-primary">
+                    <i class="fas fa-download me-2"></i> Download Receipt
+                </button>
+                <a class="btn btn-secondary" href="homepage.html">
+                    <i class="fas fa-home me-2"></i> Back to Home
+                </a>
+            </div>
+
+            <p class="help-text">
+                Need help? Contact our <a href="#">customer support</a> or call us at +91 (800) HOTEL LUXURY LIFE
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+
+        // Sample hotel images for demonstration
+        const hotelImages = [
+            'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        ];
+
+        // Get booking data from localStorage
+        const bookingData = JSON.parse(localStorage.getItem("luxstay_booking") || "null");
+        const customerData = JSON.parse(localStorage.getItem("luxstay_booking_data") || "null");
+        const bookingId = localStorage.getItem("luxstay_booking_id");
+
+        // Redirect if no booking data
+        if (!bookingData && !customerData) {
+            window.location.href = "booking.html";
+        }
+
+        // Generate a random confirmation code
+        function generateConfirmationCode() {
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numbers = '0123456789';
+            let code = 'HLXL';
+
+            for (let i = 0; i < 4; i++) {
+                code += numbers.charAt(Math.floor(Math.random() * numbers.length));
+            }
+
+            for (let i = 0; i < 2; i++) {
+                code += letters.charAt(Math.floor(Math.random() * letters.length));
+            }
+
+            return code;
+        }
+
+        // Format date nicely
+        function niceDate(s) {
+            const d = new Date(s);
+            return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+
+        // Calculate days between two dates
+        function dayDiff(a, b) {
+            const d1 = new Date(a),
+                d2 = new Date(b);
+            return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        // Populate the page with booking data
+        function populateBookingDetails() {
+            // Use bookingData if available, otherwise use customerData
+            const data = bookingData || customerData;
+
+            if (!data) return;
+
+            // Set booking ID
+            document.getElementById("bId").textContent = bookingId || 'BS' + Math.floor(100000 + Math.random() * 900000);
+
+            // Set guest name
+            document.getElementById("bName").textContent = data.name || customerData?.name || 'Guest';
+
+            // Set hotel name and location
+            document.getElementById("bHotel").textContent = data.hotelName || data.name || 'Hotel Luxury Life';
+            document.getElementById("bLocation").textContent = data.location || 'Unknown Location';
+
+            // Set dates
+            document.getElementById("checkIn").textContent = niceDate(data.checkIn);
+            document.getElementById("checkOut").textContent = niceDate(data.checkOut);
+
+            // Calculate and set duration
+            const nights = data.nights || dayDiff(data.checkIn, data.checkOut);
+            document.getElementById("bDuration").textContent = `${nights} night${nights > 1 ? 's' : ''}`;
+
+            // Set guests
+            const guests = data.guests || data.noOfMembers || customerData?.noOfMembers || 1;
+            document.getElementById("bGuests").textContent = `${guests} Guest${guests > 1 ? 's' : ''}`;
+
+            // Set price and total
+            const pricePerNight = data.pricePerNight || (data.total / nights) || 0;
+            document.getElementById("bPrice").textContent = formatCurrency(pricePerNight);
+            document.getElementById("bTotal").textContent = formatCurrency(data.total || pricePerNight * nights);
+
+            // Set a random hotel image
+            document.getElementById("hotelImage").src = hotelImages[Math.floor(Math.random() * hotelImages.length)];
+
+            // Set confirmation code
+            const confirmationCode = generateConfirmationCode();
+            document.getElementById("confirmationCode").textContent = confirmationCode;
+
+            // Store data for PDF generation
+            window.bookingDetails = {
+                confirmationCode,
+                bookingId: document.getElementById("bId").textContent,
+                guestName: document.getElementById("bName").textContent,
+                hotelName: document.getElementById("bHotel").textContent,
+                location: document.getElementById("bLocation").textContent,
+                checkIn: document.getElementById("checkIn").textContent,
+                checkOut: document.getElementById("checkOut").textContent,
+                duration: document.getElementById("bDuration").textContent,
+                guests: document.getElementById("bGuests").textContent,
+                price: document.getElementById("bPrice").textContent,
+                total: document.getElementById("bTotal").textContent
+            };
+        }
+
+        // Function to generate and download PDF receipt
+        function generatePDF() {
+            const doc = new jsPDF();
+            const details = window.bookingDetails;
+
+            // Add our logo or header
+            doc.setFillColor(42, 107, 124);
+            doc.rect(0, 0, 210, 30, 'F');
+
+            // Add title
+            doc.setFontSize(22);
+            doc.setFont('Playfair Display', 'normal');
+            doc.setTextColor(255, 255, 255);
+            doc.text('Booking Confirmation', 105, 17, { align: 'center' });
+
+            // Add subtitle
+            doc.setFontSize(12);
+            doc.setFont('Poppins', 'normal');
+            doc.text('Hotel Luxury Life - Luxury Stays Worldwide', 105, 24, { align: 'center' });
+
+            // Reset text color
+            doc.setTextColor(0, 0, 0);
+
+            // Add confirmation code
+            doc.setFontSize(16);
+            doc.setFont('Poppins', 'bold');
+            doc.text('Confirmation Code:', 20, 45);
+            doc.setTextColor(42, 107, 124);
+            doc.text(details.confirmationCode, 80, 45);
+            doc.setTextColor(0, 0, 0);
+
+            // Add booking details
+            doc.setFontSize(14);
+            doc.setFont('Poppins', 'bold');
+            doc.text('Booking Details', 20, 60);
+
+            doc.setFont('Poppins', 'normal');
+            doc.setFontSize(12);
+            let yPosition = 70;
+
+            const bookingDetails = [
+                ['Booking ID:', details.bookingId],
+                ['Guest Name:', details.guestName],
+                ['Hotel:', details.hotelName],
+                ['Location:', details.location],
+                ['Check-in:', details.checkIn],
+                ['Check-out:', details.checkOut],
+                ['Duration:', details.duration],
+                ['Guests:', details.guests],
+                ['Price per night:', details.price]
+            ];
+
+            bookingDetails.forEach(detail => {
+                doc.setFont('Poppins', 'bold');
+                doc.text(detail[0], 20, yPosition);
+                doc.setFont('Poppins', 'normal');
+                doc.text(detail[1], 70, yPosition);
+                yPosition += 8;
+            });
+
+            // Add total amount
+            yPosition += 5;
+            doc.setFont('Poppins', 'bold');
+            doc.setFontSize(14);
+            doc.text('Total Amount:', 20, yPosition);
+            doc.setTextColor(42, 107, 124);
+            doc.text(details.total, 70, yPosition);
+
+            // Add footer
+            doc.setTextColor(100, 100, 100);
+            doc.setFontSize(10);
+            doc.text('Thank you for choosing Hotel Luxury Life. For assistance, contact +91 (800) HOTEL LUXURY LIFE', 105, 280, { align: 'center' });
+            doc.text(`Generated on ${new Date().toLocaleDateString()}`, 105, 285, { align: 'center' });
+
+            // Save the PDF
+            doc.save(`HotelLuxuryLife_Booking_${details.confirmationCode}.pdf`);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function () {
+            populateBookingDetails();
+            document.getElementById('downloadBtn').addEventListener('click', generatePDF);
+        });
+    </script>
+</body>
+
+</html>

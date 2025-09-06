@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel</title>
+  <link rel="stylesheet" href="homepage.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.css"
+    integrity="sha512-UTNP5BXLIptsaj5WdKFrkFov94lDx+eBvbKyoe1YAfjeRPC+gT5kyZ10kOHCfNZqEui1sxmqvodNUx3KbuYI/A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+    integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+  <link rel="shortcut icon" href="titlelogo.png" type="image/x-icon" />
+</head>
+
+<body>
+
+
+  <header>
+    <div class="navbar">
+      <a href="#" class="logo">
+        <img src="luxury_life_logo.png" alt="Hotel Luxury Life Logo" class="logo-img">
+        <div class="logo-text">Luxury<span>Life</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html" class="login">Log In</a></li>
+      </ul>
+
+      <div class="auth-buttons">
+        <a href="login.html" class="signup">Sign Up</a>
+        <a href="login.html" class="signup" id="logout">Log Out</a>
+      </div>
+
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Close menu when scrolling
+    window.addEventListener('scroll', function () {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const logoutButton = document.getElementById("logout");
+
+  if (!logoutButton) return;
+
+  logoutButton.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    Swal.fire({
+      icon: 'success',
+      title: '✅ Successfully Logged Out!',
+      toast: true,                 // small toast style
+      position: 'top',             // top position like a banner
+      showConfirmButton: false,
+      timer: 2000,
+      timerProgressBar: true,
+      customClass: { popup: 'logout-popup' }, // <-- apply our teal style
+      showClass: { popup: 'swal2-show slide-down' },
+      hideClass: { popup: 'swal2-hide slide-up' }
+    });
+
+    setTimeout(() => {
+      window.location.href = 'login.html';
+    }, 2000);
+  });
+});
+  </script>
+  <style>
+:root {
+  --teal: #2a6b7c;
+  --gold: #d4af37;
+  --deepblue: #1a2a44;
+}
+
+/* toast box */
+.logout-message {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--teal), var(--deepblue));
+  color: var(--gold);
+  font-weight: 600;
+  padding: 15px 35px;
+  border-radius: 12px;
+  font-size: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--gold);
+  transition: top 0.5s ease-in-out;
+  z-index: 1000;
+  text-align: center;
+}
+
+/* when toast visible */
+.logout-message.show {
+  top: 20px;
+}
+</style>
+
+
+
+  <section id="home" class="home split">
+    <div class="split-wrap">
+      <!-- LEFT : Carousel -->
+      <div class="media">
+        <div class="owl-carousel owl-theme">
+          <div class="item">
+            <img src="homeimg1.jpg" alt="Hotel Lobby">
+          </div>
+          <div class="item">
+            <img src="homeimg2.jpg" alt="Night View">
+          </div>
+          <div class="item">
+            <img src="homeimg3.jpg" alt="Resort Pool">
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT : Text / CTA -->
+      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+      <div class="text-pane">
+        <span class="eyebrow">WELCOME TO HOTEL LUXURY LIFE</span>
+        <h1>Experience True Comfort</h1>
+        <p>
+          Stay in style, dine with delight, and relax in comfort. Premium rooms,
+          world-class dining, and thoughtful hospitality—crafted for your perfect stay.
+        </p>
+
+        <div class="flex">
+          <button class="primary-btn" onclick="showHotelInfo()">READ MORE</button>
+          <button class="secondary-btn" onclick="window.location.href='booking.html'">
+            EXPLORE OUR HOTELS
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showHotelInfo() {
+      Swal.fire({
+        title: ' Hotel Luxury Life',
+        text: 'At Hotel Luxury Life, every guest is treated with world-class hospitality. Our elegant rooms feature modern design, plush interiors, and stunning views. Guests can indulge in gourmet dining, relax in our spa, and enjoy exceptional service throughout their stay.',
+
+        icon: 'info',
+        showConfirmButton: false,
+        timer: 8000, // disappears after 8 seconds
+        timerProgressBar: true
+      });
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      // Initialize carousel
+      $('.owl-carousel').owlCarousel({
+        loop: true,
+        margin: 0,
+        nav: true,
+        dots: false,
+        autoplay: true,
+        autoplayTimeout: 4000,
+        autoplayHoverPause: true,
+        smartSpeed: 800,
+        animateOut: 'fadeOut',
+        navText: [
+          "<i class='fa-solid fa-chevron-left'></i>",
+          "<i class='fa-solid fa-chevron-right'></i>"
+        ],
+        items: 1,
+        responsive: {
+          0: {
+            nav: false
+          },
+          768: {
+            nav: true
+          }
+        }
+      });
+
+      // Function to set equal heights
+      function setEqualHeights() {
+        const media = document.querySelector('.home .media');
+        const textPane = document.querySelector('.home .text-pane');
+
+        if (window.innerWidth >= 1024) {
+          const mediaHeight = media.offsetHeight;
+          textPane.style.height = `${mediaHeight}px`;
+        } else {
+          textPane.style.height = 'auto';
+        }
+      }
+
+      // Set heights on load and resize
+      setEqualHeights();
+      window.addEventListener('resize', setEqualHeights);
+    });
+
+    // Add event listeners to ABOUT US and READ MORE buttons
+    document.addEventListener('DOMContentLoaded', function () {
+      // Find ABOUT US button and add functionality
+      var aboutButtons = document.querySelectorAll('.primary-btn');
+      for (var i = 0; i < aboutButtons.length; i++) {
+        if (aboutButtons[i].textContent.trim() === 'ABOUT US') {
+          aboutButtons[i].addEventListener('click', function () {
+            openModal('aboutModal');
+          });
+        }
+      }
+
+      // Find READ MORE button and add functionality
+      var readMoreButtons = document.querySelectorAll('.primary-btn');
+      for (var i = 0; i < readMoreButtons.length; i++) {
+        if (readMoreButtons[i].textContent.trim() === 'READ MORE') {
+          readMoreButtons[i].addEventListener('click', function () {
+            openModal('readMoreModal');
+          });
+        }
+      }
+    });
+  </script>
+
+  <!-- SweetAlert2 CSS & JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <section class="book">
+    <div class="container flex_space">
+      <div class="text">
+        <h1><span>Book </span> Your Rooms</h1>
+      </div>
+      <div class="form">
+        <form class="grid" id="bookingForm">
+          <input type="date" id="checkIn" placeholder="Arrival Date" required>
+          <input type="date" id="checkOut" placeholder="Departure Date" required>
+          <input type="number" placeholder="Adults" required min="1">
+          <input type="number" placeholder="Children" min="0">
+          <input type="submit" id="checkAvailablity" value="CHECK AVAILABILITY">
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const checkInInput = document.getElementById("checkIn");
+    const checkOutInput = document.getElementById("checkOut");
+    const confirmBookingBtn = document.getElementById("checkAvailablity");
+    const form = document.getElementById("bookingForm");
+
+    // validation function
+    function validateDates() {
+      const checkIn = checkInInput?.value || "";
+      const checkOut = checkOutInput?.value || "";
+
+      if (!checkIn || !checkOut) {
+        alert("Please select both check-in and check-out dates.");
+        return false;
+      }
+      if (new Date(checkOut) <= new Date(checkIn)) {
+        alert("Check-out must be after check-in.");
+        return false;
+      }
+      return true; // ✅ valid
+    }
+
+    if (confirmBookingBtn) {
+      confirmBookingBtn.addEventListener("click", () => {
+        validateDates();
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // check before showing message
+      if (!validateDates()) {
+        return; // ❌ don't show success swal
+      }
+
+      // ✅ only show if valid
+      Swal.fire({
+        icon: 'success',
+        title: 'Your booking request has been submitted!',
+        text: 'Thank you for choosing Hotel Luxury Life.❤️',
+        showConfirmButton: false,
+        timer: 3000
+      });
+
+      form.reset();
+    });
+  </script>
+
+
+  <section id="about" class="about top">
+    <div class="container flex">
+      <div class="left">
+        <div class="heading">
+          <h1>WELCOME</h1>
+          <h2>Hotel Luxury Life</h2>
+        </div>
+        <p>
+          Welcome to Hotel Luxury Life, where comfort meets elegance. Our hotel is designed to provide you with a
+          perfect blend of luxury, relaxation, and exceptional hospitality. Whether you're here for a family vacation,
+          business trip, or a romantic getaway, we promise to make your stay unforgettable.
+        </p>
+        <p>
+          At Hotel Luxury Life, every detail is crafted to ensure your satisfaction. From our beautifully designed rooms
+          and suites to world-class dining experiences, we combine modern amenities with warm hospitality. Our team is
+          dedicated to offering personalized service, making you feel at home the moment you arrive.
+        </p>
+        <button class="primary-btn" onclick="showAboutUs()">ABOUT US</button>
+      </div>
+      <div class="right">
+        <img src="https://i.pinimg.com/736x/df/1e/0b/df1e0b367c8a8fbf26a1a431a212e8c3.jpg" alt="Hotel Luxury Life">
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    function showAboutUs() {
+      Swal.fire({
+        title: 'About Hotel Luxury Life',
+        html: `
+        <p style="text-align: left;">
+          Welcome to <b>Hotel Luxury Life</b>, where elegance meets comfort. <br><br>
+          🏨 200 elegantly designed rooms and suites with premium amenities<br>
+          🍽️ World-class dining experiences with award-winning chefs<br>
+          💆 Luxury spa offering rejuvenating treatments<br>
+          🏋️‍♂️ State-of-the-art fitness center<br>
+          🎯 Personalized concierge services<br>
+          🏊‍♂️ Infinity pool with breathtaking views<br><br>
+          Our team ensures personalized hospitality to make your stay unforgettable.
+        </p>
+      `,
+        imageUrl: 'https://i.pinimg.com/736x/5f/3f/0e/5f3f0ece95c92bab16f07960e98134f6.jpg',
+        imageWidth: 400,
+        imageHeight: 250,
+        imageAlt: 'Hotel Luxury Life',
+        showConfirmButton: false,
+        timer: 5000,
+        timerProgressBar: true
+      });
+    }
+  </script>
+
+  <section class="counter top">
+    <div class="container grid">
+      <div class="box">
+        <h1>3500</h1>
+        <hr>
+        <span>Happy Guests</span>
+      </div>
+      <div class="box">
+        <h1>3250</h1>
+        <hr>
+        <span>Five Star Reviews</span>
+      </div>
+      <div class="box">
+        <h1>200</h1>
+        <hr>
+        <span>Luxury Rooms</span>
+      </div>
+      <div class="box">
+        <h1>15</h1>
+        <hr>
+        <span>Awards Won</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms" class="rooms top">
+    <div class="container">
+      <div class="heading">
+        <h1>EXPOLRE</h1>
+        <h2>Our Rooms</h2>
+        <p>Experience premium comfort with stunning interiors and top-class facilities.</p>
+      </div>
+
+      <div class="content mtop">
+        <div class="owl-carousel owl-carousel1 owl-theme">
+          <div class="items">
+            <div class="image">
+              <img
+                src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="Superior Room">
+            </div>
+            <div class="text">
+              <h2>Superior Rooms</h2>
+              <div class="rate flex">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p>A perfect blend of comfort and elegance, ideal for a relaxing stay.</p>
+              <div class="button flex">
+                <h3>2000<span> <br> Per Night </span> </h3>
+              </div>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img
+                src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="Luxury Suite">
+            </div>
+            <div class="text">
+              <h2>Luxury Suite</h2>
+              <div class="rate flex">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p>Spacious and stylish with premium amenities for ultimate relaxation.</p>
+              <div class="button flex">
+                <h3>3500 <span> <br> Per Night </span> </h3>
+              </div>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img
+                src="https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="Ocean View Room">
+            </div>
+            <div class="text">
+              <h2>Ocean View Room</h2>
+              <div class="rate flex">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p>Wake up to breathtaking sea views in a serene atmosphere.</p>
+              <div class="button flex">
+                <h3>3000 <span> <br> Per Night </span> </h3>
+              </div>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img src="https://images.pexels.com/photos/271643/pexels-photo-271643.jpeg" alt="Presidential Suite">
+            </div>
+            <div class="text">
+              <h2>Presidential Suite</h2>
+              <div class="rate flex">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p>Ultimate luxury with separate living area and premium services.</p>
+              <div class="button flex">
+                <h3>2500 <span> <br> Per Night </span> </h3>
+              </div>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img src="https://images.pexels.com/photos/5649731/pexels-photo-5649731.jpeg" alt="Presidential Suite">
+            </div>
+            <div class="text">
+              <h2>Presidential Suite</h2>
+              <div class="rate flex">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p>Ultimate luxury with separate living area and premium services.</p>
+              <div class="button flex">
+                <h3>2500 <span> <br> Per Night </span> </h3>
+              </div>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img src="https://images.pexels.com/photos/4276617/pexels-photo-4276617.jpeg" alt="Presidential Suite">
+            </div>
+            <div class="text">
+              <h2>Presidential Suite</h2>
+              <div class="rate flex">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p>Ultimate luxury with separate living area and premium services.</p>
+              <div class="button flex">
+                <h3>2500 <span> <br> Per Night </span> </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    $('.owl-carousel1').owlCarousel({
+      loop: true,
+      margin: 30,
+      nav: true,
+      dots: false,
+      autoplay: true,
+      autoplayTimeout: 3000,
+      autoplayHoverPause: true,
+      navText: ["<i class = 'fa fa-chevron-left'></i>", "<i class = 'fa fa-chevron-right'></i>"],
+      responsive: {
+        0: {
+          items: 1
+        },
+        768: {
+          items: 2,
+          margin: 15,
+        },
+        1000: {
+          items: 3
+        }
+      }
+    })
+  </script>
+
+  <section class="gallery top">
+    <div class="container">
+      <div class="heading">
+        <h1>PHOTOS</h1>
+        <h2>Our Gallery</h2>
+        <p>Discover the beauty of our hotel through our gallery.</p>
+      </div>
+    </div>
+
+    <div class="content mtop">
+      <div class="owl-carousel owl-carousel1 owl-theme">
+        <div class="items">
+          <div class="img">
+            <img
+              src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+              alt="Swimming Pool">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Infinity Pool</h3>
+          </div>
+        </div>
+        <div class="items">
+          <div class="img">
+            <img
+              src="https://media.istockphoto.com/id/2173826248/photo/modern-gym-interior-with-sport-and-fitness-equipment-on-concrete-wall-background-3d-rendering.jpg?s=612x612&w=0&k=20&c=eBZEmxw7fjYohbqT976MCiujqS_Lj7aoYm6ByOx-CHo="
+              alt="Fitness">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Health & Fitness</h3>
+          </div>
+        </div>
+        <div class="items">
+          <div class="img">
+            <img
+              src="https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+              alt="Luxury Room">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Luxury Suite</h3>
+          </div>
+        </div>
+        <div class="items">
+          <div class="img">
+            <img src="https://images.pexels.com/photos/3316922/pexels-photo-3316922.jpeg" alt="Spa">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Wellness Spa</h3>
+          </div>
+        </div>
+        <div class="items">
+          <div class="img">
+            <img
+              src="https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+              alt="Hotel Exterior">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Hotel Exterior</h3>
+          </div>
+        </div>
+        <div class="items">
+          <div class="img">
+            <img src="https://images.pexels.com/photos/2096983/pexels-photo-2096983.jpeg" alt="Pool Area">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Pool Area</h3>
+          </div>
+        </div>
+        <div class="items">
+          <div class="img">
+            <img src="https://images.pexels.com/photos/15860802/pexels-photo-15860802.jpeg" alt="Inhouse restaurant">
+          </div>
+          <div class="overlay">
+            <span class="fa fa-plus"> </span>
+            <h3>Inhouse Restaurant</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    $('.gallery .owl-carousel1').owlCarousel({
+      loop: true,
+      margin: 15,
+      nav: true,
+      dots: false,
+      autoplay: true,
+      autoplayTimeout: 2000,
+      autoplayHoverPause: true,
+      navText: ["<i class = 'fa fa-chevron-left'></i>", "<i class = 'fa fa-chevron-right'></i>"],
+      responsive: {
+        0: {
+          items: 1
+        },
+        600: {
+          items: 2
+        },
+        1000: {
+          items: 4
+        }
+      }
+    })
+  </script>
+
+  <section id="services" class="services top">
+    <div class="container">
+      <div class="heading">
+        <h1>SERVICES</h1>
+        <h2>Our Services</h2>
+        <p>Experience our premium services designed to make your stay unforgettable.</p>
+      </div>
+
+      <div class="content flex_space">
+        <div class="left grid2">
+          <div class="box">
+            <div class="text">
+              <i class="fa-solid fa-champagne-glasses"></i>
+              <h3>Fine Dining</h3>
+            </div>
+          </div>
+          <div class="box">
+            <div class="text">
+              <i class="fa-solid fa-person-biking"></i>
+              <h3>Fitness Center</h3>
+            </div>
+          </div>
+          <div class="box">
+            <div class="text">
+              <i class="fa-solid fa-utensils"></i>
+              <h3>Inhouse Restaurant</h3>
+            </div>
+          </div>
+          <div class="box">
+            <div class="text">
+              <i class="fa-solid fa-spa"></i>
+              <h3>Beauty Spa</h3>
+            </div>
+          </div>
+        </div>
+        <div class="right">
+          <img src="https://i.pinimg.com/1200x/f8/c0/7c/f8c07c390cb43648f4ff2b373f54e919.jpg" alt="Hotel Services">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="Customer top">
+    <div class="container">
+      <div class="owl-carousel owl-carousel2 owl-theme">
+        <div class="item">
+          <i class="fa-solid fa-quote-left"></i>
+          <p>The hospitality here is unmatched. I stayed for three nights during a business trip, and the facilities
+            were excellent. The conference rooms were well-equipped, and the staff was always ready to assist with any
+            technical needs. In the evenings, I enjoyed unwinding in the spa and the pool area. A wonderful balance of
+            work and relaxation.</p>
+          <h3>Arijit Singh</h3>
+          <label>Musician</label>
+        </div>
+
+        <div class="item">
+          <i class="fa-solid fa-quote-left"></i>
+          <p>My stay at Hotel Luxury Life was truly unforgettable. From the moment I walked in, the warm hospitality of
+            the staff made me feel welcome. The rooms were beautifully designed, spotless, and filled with all the
+            amenities I needed. I especially loved the peaceful ambiance and attention to detail. I will definitely
+            return for another relaxing getaway.</p>
+          <h3>Dr.Swati Mohon</h3>
+          <label>Scientist</label>
+        </div>
+        <div class="item">
+          <i class="fa-solid fa-quote-left"></i>
+          <p>I often travel for work, and this hotel has become my preferred choice. The rooms are quiet, the internet
+            is fast, and the staff is highly professional. I appreciated the complimentary airport shuttle, which made
+            my travel smooth. The breakfast spread was excellent, with a variety of international and local options.</p>
+          <h3>Sachin Tendulkar</h3>
+          <label>Cricketer</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    $('.owl-carousel2').owlCarousel({
+      loop: true,
+      margin: 0,
+      nav: false,
+      dots: true,
+      autoplay: true,
+      autoplayTimeout: 5000,
+      responsive: {
+        0: {
+          items: 1
+        },
+        768: {
+          items: 1,
+        },
+        1000: {
+          items: 1
+        }
+      }
+    })
+  </script>
+
+  <section id="news" class="news top">
+    <div class="container">
+      <div class="heading">
+        <h1>NEWS</h1>
+        <h2>Our News & Updates</h2>
+        <p>Stay updated with the latest news and events at Hotel Luxury Life.</p>
+      </div>
+
+      <div class="content mtop">
+        <div class="update grid2">
+          <div class="items">
+            <div class="image">
+              <img src="https://i.pinimg.com/736x/d0/dc/9a/d0dc9a0f68e8bde0000166786d0037e9.jpg" alt="Summer Packages">
+            </div>
+            <div class="text">
+              <h2>Exclusive Summer Packages</h2>
+              <div class="admin flex">
+                <i class="fa fa-user"></i>
+                <label>Admin</label>
+                <i class="fa fa-calendar"></i>
+                <label>June 15, 2023</label>
+              </div>
+              <p>Enjoy your holidays with our special summer deals, including complimentary breakfast, free pool access,
+                and discounted stays for families.</p>
+              <a href="#" class="read-more">Read More</a>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img src="https://i.pinimg.com/1200x/9a/0a/7c/9a0a7c38db6faf0df881efafbe8cfb05.jpg" alt="Award">
+            </div>
+            <div class="text">
+              <h2>Awarded "Best Luxury Stay"</h2>
+              <div class="admin flex">
+                <i class="fa fa-user"></i>
+                <label>Admin</label>
+                <i class="fa fa-calendar"></i>
+                <label>May 5, 2023</label>
+              </div>
+              <p>We are proud to announce that our hotel has been recognized for outstanding hospitality and luxury
+                services this year.</p>
+              <a href="#" class="read-more">Read More</a>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img src="https://i.pinimg.com/1200x/0e/4c/64/0e4c6428a9517e86e6c833efef816e98.jpg" alt="New Restaurant">
+            </div>
+            <div class="text">
+              <h2>New Fine Dining Restaurant</h2>
+              <div class="admin flex">
+                <i class="fa fa-user"></i>
+                <label>Admin</label>
+                <i class="fa fa-calendar"></i>
+                <label>April 20, 2023</label>
+              </div>
+              <p>Discover an unforgettable culinary journey with our newly launched gourmet restaurant.</p>
+              <a href="#" class="read-more">Read More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter mtop">
+    <div class="container">
+      <h1>Subscribe to Our Newsletter</h1>
+      <p>Stay updated with our latest offers and news</p>
+      <form id="newsletterForm">
+        <input type="email" class="emailInput" placeholder="Your Email Address" required>
+        <button type="submit" class="submitBtn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const form_news = document.getElementById("newsletterForm");
+
+    form_news.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // SweetAlert2 popup
+      Swal.fire({
+        icon: 'success',
+        title: 'Subscribed!',
+        text: 'Thank you for subscribing to our newsletter.',
+        showConfirmButton: false,
+        timer: 4000
+      });
+
+      // reset form
+      form_news.reset();
+    });
+  </script>
+<section id="contact">
+  <footer id="contact">
+    <div class="container grid">
+      <div class="box">
+        <img src="luxury life logo.png" alt="Hotel Luxury Life Logo" style="max-width: 180px; margin-bottom: 20px;">
+        <p>"We are always delighted to assist you in making your stay with us truly unforgettable. Whether you have
+          questions about room availability, booking details, event arrangements, or special requests, our dedicated
+          team is here to help you every step of the way."</p>
+
+        <div class="icon">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Quick Links</h2>
+        <ul>
+          <li><i class="fas fa-angle-right"></i> <a href="#home">Home</a></li>
+          <li><i class="fas fa-angle-right"></i> <a href="#about">About Us</a></li>
+          <li><i class="fas fa-angle-right"></i> <a href="#rooms">Rooms & Suites</a></li>
+          <li><i class="fas fa-angle-right"></i> <a href="#services">Services</a></li>
+          <li><i class="fas fa-angle-right"></i> <a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Contact Us</h2>
+        <p>Get in touch with us for bookings, inquiries, or special requests.</p>
+        <div class="contact-item">
+          <i class="fa fa-location-dot"></i>
+          <label>123 Luxury Avenue, Kolkata, 700002</label>
+        </div>
+        <div class="contact-item">
+          <i class="fa fa-phone"></i>
+          <label>+91 964 740 8054</label>
+        </div>
+        <div class="contact-item">
+          <i class="fa fa-envelope"></i>
+          <label>info@hotelluxurylife.com</label>
+        </div>
+        <div class="contact-item">
+          <i class="fa fa-globe"></i>
+          <label>www.hotelluxurylife.com</label>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </section>
+
+  <div class="legal">
+    <p class="container">Copyright &copy; 2023 Hotel Luxury Life. All Rights Reserved.</p>
+  </div>
+
+  <script src="https://kit.fontawesome.com/032d11eac3.js" crossorigin="anonymous"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // remove old active
+            navLinks.forEach((link) => link.classList.remove("active"));
+
+            // find matching link
+            const activeLink = document.querySelector(
+              `.nav-links a[href="#${entry.target.id}"]`
+            );
+            if (activeLink) {
+              activeLink.classList.add("active");
+            }
+          }
+        });
+      },
+      { threshold: 0.6 } // 60% of section visible
+    );
+
+    // Observe all sections
+    sections.forEach((section) => observer.observe(section));
+  });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete Your Booking • Hotel Luxury Life</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="shortcut icon" href="titlelogo.png" type="image/x-icon" />
+
+    <style>
+        :root {
+            --primary: #2a6b7c;
+            --secondary: #d4af37;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --error: #dc3545;
+            --success: #28a745;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f6f7f9;
+            color: #1f2937
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr;
+            gap: 24px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+            padding: 22px
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--primary)
+        }
+
+        .hotel {
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        .hotel img {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px
+        }
+
+        .muted {
+            color: var(--gray);
+            font-size: 14px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-top: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 107, 124, 0.15);
+        }
+
+        .error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .pay {
+            margin-top: 18px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--secondary);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pay:hover {
+            background: #c2992e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .summary li {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #eef7fa;
+            border-radius: 999px;
+            color: #0f5d6d;
+            font-size: 12px
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary)
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 14px 0
+        }
+
+        .number-input-container {
+            margin-top: 6px;
+        }
+
+        .number-input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .number-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.3s ease;
+            height: 46px;
+        }
+
+        .number-input:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 107, 124, 0.15);
+        }
+
+        .number-input button {
+            width: 40px;
+            height: 100%;
+            background: #f8f9fa;
+            border: none;
+            font-size: 18px;
+            font-weight: 400;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: var(--primary);
+        }
+
+        .number-input button:hover {
+            background: #e9ecef;
+        }
+
+        .number-input button:active {
+            background: #dee2e6;
+        }
+
+        .number-input button:first-child {
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .number-input button:last-child {
+            border-left: 1px solid #e5e7eb;
+        }
+
+        .number-input input {
+            flex: 1;
+            border: none;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+            border-radius: 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--dark);
+            background: transparent;
+            height: 100%;
+        }
+
+        .number-input input:focus {
+            outline: none;
+        }
+
+        .special-offer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .special-offer h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .special-offer p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .offer-code {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .icon {
+            font-size: 18px;
+        }
+
+        .validation-summary {
+            background-color: #f8d7da;
+            color: var(--error);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .validation-summary ul {
+            margin-left: 20px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .file-info {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .file-error {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        @media(max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">Complete Your Booking</h1>
+
+        <div class="grid">
+            <!-- Left: Customer Form -->
+            <div class="card">
+                <h3>Traveler Details</h3>
+
+                <div class="validation-summary" id="validationSummary">
+                    <strong>Please fix the following errors:</strong>
+                    <ul id="errorList"></ul>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    Booking successful! Redirecting to payment...
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input id="name" type="text" placeholder="Enter your name">
+                        <div class="error-message" id="nameError">Please enter your full name</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" placeholder="you@example.com">
+                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input id="phone" type="tel" placeholder="10-digit number">
+                        <div class="error-message" id="phoneError">Please enter a valid 10-digit phone number</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="altPhone">Alternate Phone</label>
+                        <input id="altPhone" type="tel" placeholder="Optional">
+                        <div class="error-message" id="altPhoneError">Please enter a valid 10-digit phone number</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Number of Rooms</label>
+                        <div class="number-input-container">
+                            <div class="number-input">
+                                <button type="button" onclick="decrementValue('rooms')">−</button>
+                                <input type="number" id="rooms" value="1" min="1" max="20" readonly>
+                                <button type="button" onclick="incrementValue('rooms')">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Adults</label>
+                        <div class="number-input-container">
+                            <div class="number-input">
+                                <button type="button" onclick="decrementValue('adults')">−</button>
+                                <input type="number" id="adults" value="1" min="1" max="50" readonly>
+                                <button type="button" onclick="incrementValue('adults')">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Number of Children</label>
+                        <div class="number-input-container">
+                            <div class="number-input">
+                                <button type="button" onclick="decrementValue('children')">−</button>
+                                <input type="number" id="children" value="0" min="0" max="20" readonly>
+                                <button type="button" onclick="incrementValue('children')">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doc">Govt. ID (Aadhaar / Voter)</label>
+                        <input id="doc" type="file" accept="image/*,.pdf">
+                        <div class="file-info" id="fileInfo">Accepted formats: JPG, PNG, PDF. Max size: 2MB</div>
+                        <div class="file-error" id="docError">Please upload a valid ID document (JPG, PNG, or PDF, max
+                            2MB)</div>
+                    </div>
+                </div>
+                <button class="pay" id="payNow">
+                    <span id="payText">Proceed to Pay</span>
+                    <span id="paySpinner" class="loading" style="display: none;"></span>
+                </button>
+            </div>
+
+            <!-- Right: Booking Summary -->
+            <div class="card">
+                <h3>Booking Summary</h3>
+                <div class="hotel">
+                    <img id="sumImage"
+                        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWwlMjByb29tfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60"
+                        alt="Hotel">
+                    <div>
+                        <div id="sumName" style="font-weight:600">Luxury Beach Resort</div>
+                        <div class="muted" id="sumLocation">Goa, India</div>
+                        <div class="badge" id="sumGuests">2 Guests</div>
+                    </div>
+                </div>
+
+                <ul class="summary" style="margin-top:16px;list-style:none;padding-left:0">
+                    <li><span>Check-in</span><span id="sumCheckIn">15 Oct 2023</span></li>
+                    <li><span>Check-out</span><span id="sumCheckOut">18 Oct 2023</span></li>
+                    <li><span>Nights</span><span id="sumNights">3</span></li>
+                    <div class="divider"></div>
+                    <!-- <li><span>Price / night</span><span id="sumPrice">₹5,999</span></li> -->
+                    <li><span>Price / night</span><span id="sumPrice"></span></li>
+                    <li class="total"><span>Total</span><span id="sumTotal">₹17,997</span></li>
+                </ul>
+
+                <!-- Special Offer Section -->
+                <div class="special-offer">
+                    <h4><span class="icon">🎁</span> Special Offer!</h4>
+                    <p>Get 25% off on your next booking when you refer a friend. Valid for 365 days.</p>
+                    <p>Use code: <span class="offer-code">HLL2025</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helper functions for number inputs
+        function incrementValue(id) {
+            const input = document.getElementById(id);
+            let value = parseInt(input.value, 10);
+            value = isNaN(value) ? 0 : value;
+            const max = parseInt(input.getAttribute('max'), 10);
+
+            if (value < max) {
+                input.value = value + 1;
+                updateGuestCount();
+            }
+        }
+
+        function decrementValue(id) {
+            const input = document.getElementById(id);
+            let value = parseInt(input.value, 10);
+            value = isNaN(value) ? 0 : value;
+            const min = parseInt(input.getAttribute('min'), 10);
+
+            if (value > min) {
+                input.value = value - 1;
+                updateGuestCount();
+            }
+        }
+
+        function updateGuestCount() {
+            const adults = parseInt(document.getElementById('adults').value);
+            const children = parseInt(document.getElementById('children').value);
+            const totalGuests = adults + children;
+            document.getElementById('sumGuests').textContent = `${totalGuests} Guest${totalGuests !== 1 ? 's' : ''}`;
+        }
+
+        // Form validation functions
+        function validateName() {
+            const nameInput = document.getElementById('name');
+            const errorElement = document.getElementById('nameError');
+            const name = nameInput.value.trim();
+
+            if (name === '') {
+                showError(nameInput, errorElement, 'Please enter your full name');
+                return false;
+            } else if (name.length < 2) {
+                showError(nameInput, errorElement, 'Name must be at least 2 characters long');
+                return false;
+            } else {
+                clearError(nameInput, errorElement);
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const emailInput = document.getElementById('email');
+            const errorElement = document.getElementById('emailError');
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === '') {
+                showError(emailInput, errorElement, 'Please enter your email address');
+                return false;
+            } else if (!emailRegex.test(email)) {
+                showError(emailInput, errorElement, 'Please enter a valid email address');
+                return false;
+            } else {
+                clearError(emailInput, errorElement);
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            const phoneInput = document.getElementById('phone');
+            const errorElement = document.getElementById('phoneError');
+            const phone = phoneInput.value.trim();
+            const phoneRegex = /^\d{10}$/;
+
+            if (phone === '') {
+                showError(phoneInput, errorElement, 'Please enter your phone number');
+                return false;
+            } else if (!phoneRegex.test(phone)) {
+                showError(phoneInput, errorElement, 'Please enter a valid 10-digit phone number');
+                return false;
+            } else {
+                clearError(phoneInput, errorElement);
+                return true;
+            }
+        }
+
+        function validateAltPhone() {
+            const altPhoneInput = document.getElementById('altPhone');
+            const errorElement = document.getElementById('altPhoneError');
+            const altPhone = altPhoneInput.value.trim();
+            const phoneRegex = /^\d{10}$/;
+
+            // Alternate phone is optional, but if provided, must be valid
+            if (altPhone !== '' && !phoneRegex.test(altPhone)) {
+                showError(altPhoneInput, errorElement, 'Please enter a valid 10-digit phone number');
+                return false;
+            } else {
+                clearError(altPhoneInput, errorElement);
+                return true;
+            }
+        }
+
+        function validateDocument() {
+            const docInput = document.getElementById('doc');
+            const errorElement = document.getElementById('docError');
+
+            // Check if a file is selected
+            if (!docInput.files || docInput.files.length === 0) {
+                showError(docInput, errorElement, 'Please upload your government ID');
+                return false;
+            }
+
+            const file = docInput.files[0];
+            const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+            const maxSize = 2 * 1024 * 1024; // 2MB
+
+            // Check file type
+            if (!validTypes.includes(file.type)) {
+                showError(docInput, errorElement, 'Invalid file type. Please upload JPG, PNG, or PDF');
+                return false;
+            }
+
+            // Check file size
+            if (file.size > maxSize) {
+                showError(docInput, errorElement, 'File size too large. Maximum size is 2MB');
+                return false;
+            }
+
+            clearError(docInput, errorElement);
+            return true;
+        }
+
+        function validateGuestCount() {
+            const adults = parseInt(document.getElementById('adults').value);
+            const children = parseInt(document.getElementById('children').value);
+            const rooms = parseInt(document.getElementById('rooms').value);
+
+            // Validate that there's at least one adult per room
+            if (adults < rooms) {
+                alert(`You need at least ${rooms} adult${rooms > 1 ? 's' : ''} for ${rooms} room${rooms > 1 ? 's' : ''}.`);
+                return false;
+            }
+
+            // Validate maximum occupancy (4 guests per room)
+            const totalGuests = adults + children;
+            if (totalGuests > rooms * 4) {
+                alert(`Maximum occupancy is 4 guests per room. You have ${rooms} room${rooms > 1 ? 's' : ''} for ${totalGuests} guests.`);
+                return false;
+            }
+
+            return true;
+        }
+
+        function showError(input, errorElement, message) {
+            input.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function clearError(input, errorElement) {
+            input.classList.remove('error');
+            errorElement.style.display = 'none';
+        }
+
+        function validateForm() {
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isAltPhoneValid = validateAltPhone();
+            const isDocValid = validateDocument();
+            const isGuestCountValid = validateGuestCount();
+
+            return isNameValid && isEmailValid && isPhoneValid && isAltPhoneValid && isDocValid && isGuestCountValid;
+        }
+
+        function showValidationSummary(errors) {
+            const validationSummary = document.getElementById('validationSummary');
+            const errorList = document.getElementById('errorList');
+
+            errorList.innerHTML = '';
+
+            errors.forEach(error => {
+                const li = document.createElement('li');
+                li.textContent = error;
+                errorList.appendChild(li);
+            });
+
+            validationSummary.style.display = 'block';
+
+            // Scroll to the validation summary
+            validationSummary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showLoading() {
+            document.getElementById('payText').style.display = 'none';
+            document.getElementById('paySpinner').style.display = 'inline-block';
+            document.getElementById('payNow').disabled = true;
+        }
+
+        function hideLoading() {
+            document.getElementById('payText').style.display = 'inline-block';
+            document.getElementById('paySpinner').style.display = 'none';
+            document.getElementById('payNow').disabled = false;
+        }
+
+        function showSuccess() {
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('validationSummary').style.display = 'none';
+        }
+
+        // Function to format dates nicely
+        function niceDate(s) {
+            const d = new Date(s);
+            if (isNaN(d)) return "";
+            return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+
+        // Function to calculate days between two dates
+        function dayDiff(a, b) {
+            const d1 = new Date(a),
+                d2 = new Date(b);
+            return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+        }
+
+        // Initialize with actual booking data from localStorage
+        function loadBookingData() {
+            const bookingDataStr = localStorage.getItem("luxstay_booking");
+            if (!bookingDataStr) {
+                alert("No booking data found. Please start over.");
+                window.location.href = "booking.html";
+                return null;
+            }
+
+            try {
+                return JSON.parse(bookingDataStr);
+            } catch (e) {
+                console.error("Error parsing booking data:", e);
+                alert("Invalid booking data. Please start over.");
+                window.location.href = "booking.html";
+                return null;
+            }
+        }
+
+        // Populate Booking Summary with actual data
+        function populateBookingSummary() {
+            const bookingData = loadBookingData();
+            if (!bookingData) return;
+
+            // Set the hotel image
+            document.getElementById("sumImage").src = bookingData.mainImage || "";
+
+            // Set hotel name and location
+            document.getElementById("sumName").textContent = bookingData.hotelName || "";
+            document.getElementById("sumLocation").textContent = bookingData.location || "";
+
+            // Set check-in and check-out dates
+            document.getElementById("sumCheckIn").textContent = niceDate(bookingData.checkIn);
+            document.getElementById("sumCheckOut").textContent = niceDate(bookingData.checkOut);
+
+            // Calculate and set number of nights
+            const nights = dayDiff(bookingData.checkIn, bookingData.checkOut);
+            document.getElementById("sumNights").textContent = nights || 1;
+
+            // Set price per night
+            const pricePerNight = bookingData.pricePerNight || 0;
+            document.getElementById("sumPrice").textContent = `₹${pricePerNight.toLocaleString('en-IN')}`;
+
+            // Calculate and set total price
+            const total = pricePerNight * nights;
+            document.getElementById("sumTotal").textContent = `₹${total.toLocaleString('en-IN')}`;
+            console.log(total)
+            localStorage.setItem("my_price", total);
+            // Set initial guest count
+            updateGuestCount();
+
+            // Store the calculated total for later use
+            window.bookingTotal = total;
+            window.bookingNights = nights;
+            window.bookingPricePerNight = pricePerNight;
+        }
+
+        // Add event listeners for real-time validation
+        document.getElementById('name').addEventListener('blur', validateName);
+        document.getElementById('email').addEventListener('blur', validateEmail);
+        document.getElementById('phone').addEventListener('blur', validatePhone);
+        document.getElementById('altPhone').addEventListener('blur', validateAltPhone);
+        document.getElementById('doc').addEventListener('change', validateDocument);
+
+        // Handle Pay Now
+        document.getElementById("payNow").addEventListener("click", async () => {
+            // Hide validation summary
+            document.getElementById('validationSummary').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+
+            // Validate form
+            if (!validateForm()) {
+                // Collect all error messages
+                const errors = [];
+                const errorElements = document.querySelectorAll('.error-message, .file-error');
+
+                errorElements.forEach(element => {
+                    if (element.style.display === 'block') {
+                        errors.push(element.textContent);
+                    }
+                });
+
+                // Show validation summary
+                showValidationSummary(errors);
+                return;
+            }
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const altPhone = document.getElementById("altPhone").value.trim();
+            const rooms = document.getElementById("rooms").value;
+            const adults = document.getElementById("adults").value;
+            const children = document.getElementById("children").value;
+
+            // Get booking data from localStorage
+            const bookingData = loadBookingData();
+            if (!bookingData) return;
+
+            // Prepare booking data
+            const payload = {
+                name,
+                email,
+                phone,
+                altPhone,
+                rooms,
+                adults,
+                children,
+                documents: "Uploaded Later",
+                checkIn: bookingData.checkIn,
+                checkOut: bookingData.checkOut,
+                noOfMembers: parseInt(adults) + parseInt(children),
+                hotelName: bookingData.hotelName,
+                location: bookingData.location,
+                pricePerNight: bookingData.pricePerNight,
+                total: window.bookingTotal,
+                nights: window.bookingNights,
+                status: "Payment Done",
+                payment: {
+                    amount: window.bookingTotal,
+                    currency: "INR",
+                    status: "Paid"
+                }
+            };
+
+            try {
+                showLoading();
+
+                // Try to connect to the backend API
+                const response = await fetch("http://localhost:5000/api/bookings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                // If the server is not responding, simulate a successful booking
+                if (!response.ok) {
+                    throw new Error("Server not responding");
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showSuccess();
+                    localStorage.setItem("luxstay_booking_id", data.bookingId);
+                    localStorage.setItem("luxstay_booking_data", JSON.stringify(payload));
+
+                    // Redirect to payment page after a short delay
+                    setTimeout(() => {
+                        window.location.href = "payment.html";
+                    }, 1500);
+                } else {
+                    hideLoading();
+                    alert("Booking failed: " + (data.message || "Unknown error"));
+                }
+            } catch (err) {
+                // If server is not available, simulate a successful booking
+                console.log("Server not available, simulating booking:", err.message);
+
+                // Generate a unique booking ID
+                const bookingId = "sim_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+
+                // Store booking data in localStorage
+                localStorage.setItem("luxstay_booking_id", bookingId);
+                localStorage.setItem("luxstay_booking_data", JSON.stringify(payload));
+
+                // Also store in a simulated database (localStorage)
+                const allBookings = JSON.parse(localStorage.getItem("luxstay_all_bookings") || "[]");
+                payload.bookingId = bookingId;
+                payload.createdAt = new Date().toISOString();
+                allBookings.push(payload);
+                localStorage.setItem("luxstay_all_bookings", JSON.stringify(allBookings));
+
+                showSuccess();
+
+                // Redirect to payment page after a short delay
+                setTimeout(() => {
+                    window.location.href = "payment.html";
+                }, 1500);
+            }
+        });
+
+        // Initialize the page with actual booking data
+        document.addEventListener('DOMContentLoaded', function () {
+            populateBookingSummary();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hotel Luxury Life - Login</title>
+    <link rel="shortcut icon" href="titlelogo.png" type="image/x-icon" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(120deg, #dbeafe, #fde2e4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Left Section */
+        .left {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .left h3 {
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .left h1 {
+            font-size: 32px;
+            margin: 10px 0;
+            color: #111;
+        }
+
+        .left p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .left img {
+            width: 100%;
+            border-radius: 12px;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Right Section (Login) */
+        .right {
+            flex: 1;
+            padding: 40px;
+            background: #fafafa;
+            position: relative;
+        }
+
+        .right h2 {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .input-group .error {
+            color: #e53e3e;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-group input.error-border {
+            border-color: #e53e3e;
+        }
+
+        .forgot {
+            font-size: 12px;
+            float: right;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .btn:disabled {
+            background: #93c5fd;
+            cursor: not-allowed;
+        }
+
+        .or {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #555;
+            position: relative;
+        }
+
+        .or:before {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 1px;
+            background: #ddd;
+            position: absolute;
+            left: 0;
+            top: 50%;
+        }
+
+        .or:after {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 1px;
+            background: #ddd;
+            position: absolute;
+            right: 0;
+            top: 50%;
+        }
+
+        .signup {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .signup:hover {
+            background: #f8f9fa;
+        }
+
+        .guest {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #007bff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .guest:hover {
+            text-decoration: underline;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background-color: #c6f6d5;
+            color: #2d7730;
+            border: 1px solid #48bb78;
+        }
+
+        .error-msg {
+            background-color: #fed7d7;
+            color: #c53030;
+            border: 1px solid #f56565;
+        }
+
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .form-toggle {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .form-toggle span {
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        .form-toggle span:hover {
+            text-decoration: underline;
+        }
+
+        .signup-section {
+            display: none;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 400px;
+            }
+
+            .left,
+            .right {
+                padding: 25px;
+            }
+
+            .left img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left Section -->
+        <div class="left">
+            <h3>HOTEL LUXURY LIFE</h3>
+            <h1>Welcome to <br> Our Hotel</h1>
+            <p>Find your comfort in every city</p>
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80"
+                alt="Hotel Entrance">
+        </div>
+
+        <!-- Right Section -->
+        <div class="right">
+            <!-- Login Form -->
+            <div class="login-section">
+                <h2>Login</h2>
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                    <div class="error" id="loginEmailError">Please enter a valid email address</div>
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                    <div class="error" id="loginPasswordError">Password is required</div>
+                </div>
+                <a href="password-recovery.html" class="forgot">Forgot password?</a>
+                <button class="btn" id="loginBtn">
+                    <span class="btn-text">Login</span>
+                    <div class="loader" id="loginLoader"></div>
+                </button>
+                <div class="or">or</div>
+                <div class="form-toggle">
+                    Don't have an account? <span id="showSignup">Sign up</span>
+                </div>
+                <a class="guest" id="guestLogin">Continue as Guest</a>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="signup-section">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter new email">
+                    <div class="error" id="signupEmailError">Please enter a valid email address</div>
+                </div>
+                <div class="input-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Enter new password (min. 6 characters)">
+                    <div class="error" id="signupPasswordError">Password must be at least 6 characters</div>
+                </div>
+                <button class="signup" id="signupBtn">
+                    <span class="btn-text">Sign Up</span>
+                    <div class="loader" id="signupLoader"></div>
+                </button>
+                <div class="form-toggle">
+                    Already have an account? <span id="showLogin">Login</span>
+                </div>
+            </div>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const loginSection = document.querySelector('.login-section');
+        const signupSection = document.querySelector('.signup-section');
+        const showSignupBtn = document.getElementById('showSignup');
+        const showLoginBtn = document.getElementById('showLogin');
+        const guestLoginBtn = document.getElementById('guestLogin');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const resultDiv = document.getElementById('result');
+
+        // Toggle between login and signup forms
+        showSignupBtn.addEventListener('click', () => {
+            loginSection.style.display = 'none';
+            signupSection.style.display = 'block';
+            clearErrors();
+            clearResult();
+        });
+
+        showLoginBtn.addEventListener('click', () => {
+            signupSection.style.display = 'none';
+            loginSection.style.display = 'block';
+            clearErrors();
+            clearResult();
+        });
+
+        // Guest login handler
+        guestLoginBtn.addEventListener('click', () => {
+            localStorage.setItem('userRole', 'guest');
+            localStorage.setItem('userEmail', 'guest@example.com');
+            window.location.href = 'homepage.html';
+        });
+
+        // Input validation functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        // Error handling
+        function showError(inputId, errorId, message) {
+            document.getElementById(inputId).classList.add('error-border');
+            const errorElement = document.getElementById(errorId);
+            errorElement.innerText = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(inputId, errorId) {
+            document.getElementById(inputId).classList.remove('error-border');
+            document.getElementById(errorId).style.display = 'none';
+        }
+
+        function clearErrors() {
+            const errors = document.querySelectorAll('.error');
+            errors.forEach(error => error.style.display = 'none');
+            const errorBorders = document.querySelectorAll('.error-border');
+            errorBorders.forEach(input => input.classList.remove('error-border'));
+        }
+
+        function clearResult() {
+            resultDiv.style.display = 'none';
+        }
+
+        function showResult(message, isSuccess) {
+            resultDiv.innerText = message;
+            resultDiv.className = isSuccess ? 'success' : 'error-msg';
+            resultDiv.style.display = 'block';
+        }
+
+        // Toggle button loading state
+        function setLoading(buttonId, loaderId, isLoading) {
+            const button = document.getElementById(buttonId);
+            const loader = document.getElementById(loaderId);
+            const buttonText = button.querySelector('.btn-text');
+            if (isLoading) {
+                button.disabled = true;
+                buttonText.style.display = 'none';
+                loader.style.display = 'block';
+            } else {
+                button.disabled = false;
+                buttonText.style.display = 'block';
+                loader.style.display = 'none';
+            }
+        }
+
+        // Signup with backend
+        async function handleSignup() {
+            const email = document.getElementById("signupEmail").value;
+            const password = document.getElementById("signupPassword").value;
+
+            if (!validateEmail(email)) {
+                showError('signupEmail', 'signupEmailError', 'Please enter a valid email address');
+                return;
+            }
+            if (!validatePassword(password)) {
+                showError('signupPassword', 'signupPasswordError', 'Password must be at least 6 characters');
+                return;
+            }
+
+            setLoading('signupBtn', 'signupLoader', true);
+            clearResult();
+
+            try {
+                console.log("password :", password)
+                const res = await fetch("http://localhost:5000/api/auth/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (data.message.includes("successful")) {
+                    showResult(data.message, true);
+                    setTimeout(() => window.location.href = "homepage.html", 1500);
+                } else {
+                    showResult(data.message, false);
+                }
+            } catch (err) {
+                showResult("Signup failed. Try again later.", false);
+            }
+            setLoading('signupBtn', 'signupLoader', false);
+        }
+
+        // Login with backend
+        async function handleLogin() {
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            if (!validateEmail(email)) {
+                showError('loginEmail', 'loginEmailError', 'Please enter a valid email');
+                return;
+            }
+            if (!password) {
+                showError('loginPassword', 'loginPasswordError', 'Password is required');
+                return;
+            }
+
+            setLoading('loginBtn', 'loginLoader', true);
+            clearResult();
+
+            try {
+                const res = await fetch("http://localhost:5000/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (data.message.includes("successful")) {
+                    showResult(data.message, true);
+                    setTimeout(() => window.location.href = "homepage.html", 1500);
+                } else {
+                    showResult(data.message, false);
+                }
+            } catch (err) {
+                showResult("Login failed. Try again later.", false);
+            }
+            setLoading('loginBtn', 'loginLoader', false);
+        }
+
+        // Event listeners
+        signupBtn.addEventListener('click', handleSignup);
+        loginBtn.addEventListener('click', handleLogin);
+    </script>
+</body>
+
+</html>

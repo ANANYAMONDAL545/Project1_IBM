@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Method • Hotel Luxury Life</title>
+    <link rel="shortcut icon" href="titlelogo.png" type="image/x-icon" />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2a6b7c;
+            --primary-light: #e8f4f8;
+            --secondary: #d4af37;
+            --secondary-light: #faf5e4;
+            --dark: #1a454f;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --success: #10b981;
+            --error: #ef4444;
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC05;
+            --google-green: #34A853;
+            --phonepe-purple: #673AB7;
+            --paytm-blue: #203F8D;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5fafb 0%, #e8f4f8 100%);
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .08);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(-15deg);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0 0 10px;
+            font-size: 28px;
+            position: relative;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-weight: 300;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .booking-summary {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .total-row {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(42, 107, 124, 0.3);
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            border-radius: 8px;
+            background: var(--light-gray);
+            color: var(--dark);
+            font-size: 20px;
+        }
+
+        .payment-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .payment-check {
+            color: var(--primary);
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .payment-option.selected .payment-check {
+            opacity: 1;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 极 6px 16px rgba(42, 107, 124, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-google {
+            background: white;
+            color: #5F6368;
+            border: 1px solid #DADCE0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-google:hover {
+            background: #F8F9FA;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .google-logo {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .google-logo span {
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        .google-g {
+            color: var(--google-blue);
+            font-weight: bold;
+            margin-right: 1px;
+        }
+
+        .google-o1 {
+            color: var(--google-red);
+            font-weight: bold;
+            margin-right: 1px;
+        }
+
+        .google-o2 {
+            color: var(--google-yellow);
+            font-weight: bold;
+            margin-right: 1px;
+        }
+
+        .google-g2 {
+            color: var(--google-blue);
+            font-weight: bold;
+            margin-right: 1px;
+        }
+
+        .google-l {
+            color: var(--google-green);
+            font-weight: bold;
+            margin-right: 1px;
+        }
+
+        .google-e {
+            color: var(--google-red);
+            font-weight: bold;
+        }
+
+        .btn-phonepe {
+            background: var(--phonepe-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-paytm {
+            background: var(--paytm-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .secure-payment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .secure-payment i {
+            margin-right: 8px;
+            color: var(--success);
+        }
+
+        .sound-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .payment-details {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 107, 124, 0.15);
+        }
+
+        .form-group input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .card-input-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .card-input-group .form-group {
+            flex: 1;
+        }
+
+        .card-input-group .form-group:first-child {
+            flex: 2;
+        }
+
+        .upi-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .upi-input input {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .upi-domain {
+            background: white;
+            padding: 0 12px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #D1D5DB;
+            border-left: none;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            color: var(--gray);
+        }
+
+        .payment-instruction {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .payment-success {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .payment-success i {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .payment-success h3 {
+            margin-bottom: 10px;
+            color: var(--success);
+        }
+
+        .upi-pin-group {
+            position: relative;
+        }
+
+        .toggle-pin {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes successCheckmark {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-5px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .card-header,
+            .card-body {
+                padding: 20px;
+            }
+
+            .sound-control {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .card-input-group {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Choose Payment Method</h1>
+                <p class="subtitle">Select your preferred way to pay</p>
+            </div>
+
+            <div class="card-body">
+                <div class="booking-summary">
+                    <div class="summary-row">
+                        <span>Room Charges</span>
+                        <span id="room-charges">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes & Fees</span>
+                        <span id="taxes">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Discount</span>
+                        <span id="discount">-₹0</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Amount to Pay</span>
+                        <span id="total-amount">₹0</span>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+                    <div class="payment-option" data-method="google-pay">
+                        <div class="payment-icon" style="background: #EA4335; color: white;">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="payment-name">Google Pay</div>
+                        <div class="payment-check">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" data-method="phonepe">
+                        <div class="payment-icon" style="background: #673AB7; color: white;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-name">PhonePe</div>
+                        <div class="payment-check">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" data-method="paytm">
+                        <div class="payment-icon" style="background: #203F8D; color: white;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-name">Paytm</div>
+                        <div class="payment-check">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" data-method="card">
+                        <div class="payment-icon">
+                            <i class="far fa-credit-card"></i>
+                        </div>
+                        <div class="payment-name">Credit / Debit Card</div>
+                        <div class="payment-check">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment method specific forms -->
+                <div class="payment-details" id="google-pay-details">
+                    <div class="form-group">
+                        <label for="google-pay-upi">Enter your UPI ID</label>
+                        <div class="upi-input">
+                            <input type="text" id="google-pay-upi" placeholder="yourname@okicici"
+                                data-domain="@okicici">
+                            <div class="upi-domain">@okicici</div>
+                        </div>
+                        <div class="error-message" id="google-pay-error"></div>
+                    </div>
+                    <div class="form-group upi-pin-group">
+                        <label for="google-pay-pin">Enter UPI PIN</label>
+                        <input type="password" id="google-pay-pin" placeholder="••••" maxlength="6">
+                        <span class="toggle-pin" data-target="google-pay-pin">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                        <div class="error-message" id="google-pay-pin-error"></div>
+                    </div>
+                    <button class="btn btn-google" id="googlePayButton">
+                        <div class="google-logo">
+                            <span class="google-g">G</span>
+                            <span class="google-o1">o</span>
+                            <span class="google-o2">o</span>
+                            <span class="google-g2">g</span>
+                            <span class="google-l">l</span>
+                            <span class="google-e">e</span>
+                        </div>
+                        Pay <span class="payment-amount">₹0</span>
+                    </button>
+                    <p class="payment-instruction">You'll be redirected to Google Pay to complete your payment</p>
+                </div>
+
+                <div class="payment-details" id="phonepe-details">
+                    <div class="form-group">
+                        <label for="phonepe-upi">Enter your UPI ID</label>
+                        <div class="upi-input">
+                            <input type="text" id="phonepe-upi" placeholder="yourname@ybl" data-domain="@ybl">
+                            <div class="upi-domain">@ybl</div>
+                        </div>
+                        <div class="error-message" id="phonepe-error"></div>
+                    </div>
+                    <div class="form-group upi-pin-group">
+                        <label for="phonepe-pin">Enter UPI PIN</label>
+                        <input type="password" id="phonepe-pin" placeholder="••••" maxlength="6">
+                        <span class="toggle-pin" data-target="phonepe-pin">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                        <div class="error-message" id="phonepe-pin-error"></div>
+                    </div>
+                    <button class="btn btn-phonepe" id="phonePeButton">
+                        <i class="fas fa-mobile-alt"></i> Pay <span class="payment-amount">₹0</span> via PhonePe
+                    </button>
+                    <p class="payment-instruction">You'll receive a verification request on your PhonePe app</p>
+                </div>
+
+                <div class="payment-details" id="paytm-details">
+                    <div class="form-group">
+                        <label for="paytm-upi">Enter your UPI ID</label>
+                        <div class="upi-input">
+                            <input type="text" id="paytm-upi" placeholder="yourname@paytm" data-domain="@paytm">
+                            <div class="upi-domain">@paytm</div>
+                        </div>
+                        <div class="error-message" id="paytm-error"></div>
+                    </div>
+                    <div class="form-group upi-pin-group">
+                        <label for="paytm-pin">Enter UPI PIN</label>
+                        <input type="password" id="paytm-pin" placeholder="••••" maxlength="6">
+                        <span class="toggle-pin" data-target="paytm-pin">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                        <div class="error-message" id="paytm-pin-error"></div>
+                    </div>
+                    <button class="btn btn-paytm" id="paytmButton">
+                        <i class="fas fa-wallet"></i> Pay <span class="payment-amount">₹0</span> with Paytm
+                    </button>
+                    <p class="payment-instruction">You'll be redirected to Paytm to complete your payment</p>
+                </div>
+
+                <div class="payment-details" id="card-details">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                        <div class="error-message" id="card-number-error"></div>
+                    </div>
+                    <div class="card-input-group">
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" placeholder="John Doe">
+                            <div class="error-message" id="card-name-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                            <div class="error-message" id="card-expiry-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" placeholder="•••" maxlength="4">
+                            <div class="error-message" id="card-cvv-error"></div>
+                        </div>
+                    </div>
+                    <button class="btn" id="cardPayButton">
+                        Pay <span class="payment-amount">₹0</span>
+                    </button>
+                </div>
+
+                <div class="payment-success" id="paymentSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Payment Successful!</h3>
+                    <p>Your booking has been confirmed. Redirecting to confirmation page...</p>
+                </div>
+
+                <div class="secure-payment">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment details are secure and encrypted</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound control button -->
+    <div class="sound-control" id="soundControl">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <!-- Audio element for payment confirmation sound -->
+    <audio id="paymentSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get the actual price from localStorage
+            const value = localStorage.getItem("my_price");
+            let roomCharges = value ? parseInt(value) : 0;
+            let tax = Math.round(roomCharges * 0.18);
+            let dis = Math.round(roomCharges * 0.10);
+            let final = roomCharges + tax - dis;
+
+            // Update booking summary with actual amounts
+            document.getElementById('room-charges').textContent = `₹${roomCharges}`;
+            document.getElementById('taxes').textContent = `₹${tax}`;
+            document.getElementById('discount').textContent = `-₹${dis}`;
+            document.getElementById('total-amount').textContent = `₹${final}`;
+
+            // Update all payment button amounts with the actual total
+            document.querySelectorAll('.payment-amount').forEach(element => {
+                element.textContent = `₹${final.toLocaleString('en-IN')}`;
+            });
+
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const paymentDetails = document.querySelectorAll('.payment-details');
+            const paymentSuccess = document.getElementById('paymentSuccess');
+            let selectedMethod = null;
+            const paymentSound = document.getElementById('paymentSound');
+            const soundControl = document.getElementById('soundControl');
+            let soundEnabled = true;
+
+            // Toggle sound on/off
+            soundControl.addEventListener('click', function () {
+                soundEnabled = !soundEnabled;
+                if (soundEnabled) {
+                    this.innerHTML = '<i class="fas fa-volume-up"></i>';
+                } else {
+                    this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            });
+
+            // Toggle password visibility
+            document.querySelectorAll('.toggle-pin').forEach(toggle => {
+                // Clear any existing content to prevent double icons
+                toggle.innerHTML = '<i class="fas fa-eye"></i>';
+
+                toggle.addEventListener('click', function () {
+                    const targetId = this.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+
+            // Handle payment method selection
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    // Remove selected class from all options
+                    paymentOptions.forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+
+                    // Hide all payment details
+                    paymentDetails.forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    selectedMethod = this.getAttribute('data-method');
+
+                    // Show relevant payment details
+                    const detailsId = selectedMethod + '-details';
+                    const detailsElement = document.getElementById(detailsId);
+                    if (detailsElement) {
+                        detailsElement.classList.add('active');
+                    }
+                });
+            });
+
+            // Handle payment button clicks
+            document.getElementById('googlePayButton').addEventListener('click', function () {
+                if (validateUPI('google-pay-upi', 'google-pay-error') && validateUPIPin('google-pay-pin', 'google-pay-pin-error')) {
+                    processPayment.call(this);
+                }
+            });
+
+            document.getElementById('phonePeButton').addEventListener('click', function () {
+                if (validateUPI('phonepe-upi', 'phonepe-error') && validateUPIPin('phonepe-pin', 'phonepe-pin-error')) {
+                    processPayment.call(this);
+                }
+            });
+
+            document.getElementById('paytmButton').addEventListener('click', function () {
+                if (validateUPI('paytm-upi', 'paytm-error') && validateUPIPin('paytm-pin', 'paytm-pin-error')) {
+                    processPayment.call(this);
+                }
+            });
+
+            document.getElementById('cardPayButton').addEventListener('click', function () {
+                if (validateCardForm()) {
+                    processPayment.call(this);
+                }
+            });
+
+            // Input formatting and validation
+            document.getElementById('card-number').addEventListener('input', function (e) {
+                // Format card number with spaces
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formattedValue = '';
+
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) {
+                        formattedValue += ' ';
+                    }
+                    formattedValue += value[i];
+                }
+
+                e.target.value = formattedValue;
+            });
+
+            document.getElementById('card-expiry').addEventListener('input', function (e) {
+                // Format expiry date
+                let value = e.target.value.replace(/\D/g, '');
+
+                if (value.length > 0) {
+                    value = value.match(new RegExp('.{1,2}', 'g')).join('/');
+                    if (value.length > 5) {
+                        value = value.substring(0, 5);
+                    }
+                }
+
+                e.target.value = value;
+            });
+
+            document.getElementById('card-cvv').addEventListener('input', function (e) {
+                // Only allow numbers for CVV
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+
+            // UPI validation
+            function validateUPI(inputId, errorId) {
+                const upiInput = document.getElementById(inputId);
+                const errorElement = document.getElementById(errorId);
+                const domain = upiInput.getAttribute('data-domain');
+                const upiPattern = /^[a-zA-Z0-9.\-_]{2,49}@[a-zA-Z]{2,}$/;
+
+                if (!upiInput.value) {
+                    showError(upiInput, errorElement, "UPI ID is required");
+                    return false;
+                }
+
+                // Check if the input ends with the correct domain
+                if (!upiInput.value.endsWith(domain)) {
+                    showError(upiInput, errorElement, `Please enter a valid UPI ID ending with ${domain}`);
+                    return false;
+                }
+
+                // Validate UPI format
+                if (!upiPattern.test(upiInput.value)) {
+                    showError(upiInput, errorElement, "Please enter a valid UPI ID");
+                    return false;
+                }
+
+                clearError(upiInput, errorElement);
+                return true;
+            }
+
+            // UPI PIN validation
+            function validateUPIPin(inputId, errorId) {
+                const pinInput = document.getElementById(inputId);
+                const errorElement = document.getElementById(errorId);
+
+                if (!pinInput.value) {
+                    showError(pinInput, errorElement, "UPI PIN is required");
+                    return false;
+                }
+
+                if (pinInput.value.length !== 4 && pinInput.value.length !== 6) {
+                    showError(pinInput, errorElement, "UPI PIN must be 4 or 6 digits");
+                    return false;
+                }
+
+                if (!/^\d+$/.test(pinInput.value)) {
+                    showError(pinInput, errorElement, "UPI PIN must contain only numbers");
+                    return false;
+                }
+
+                clearError(pinInput, errorElement);
+                return true;
+            }
+
+            // Card form validation
+            function validateCardForm() {
+                let isValid = true;
+
+                // Validate card number
+                const cardNumber = document.getElementById('card-number');
+                const cardNumberError = document.getElementById('card-number-error');
+                const cardNumberValue = cardNumber.value.replace(/\s/g, '');
+
+                if (!cardNumberValue) {
+                    showError(cardNumber, cardNumberError, "Card number is required");
+                    isValid = false;
+                } else if (cardNumberValue.length < 13 || cardNumberValue.length > 19) {
+                    showError(cardNumber, cardNumberError, "Please enter a valid card number");
+                    isValid = false;
+                } else if (!luhnCheck(cardNumberValue)) {
+                    showError(cardNumber, cardNumberError, "Please enter a valid card number");
+                    isValid = false;
+                } else {
+                    clearError(cardNumber, cardNumberError);
+                }
+
+                // Validate card name
+                const cardName = document.getElementById('card-name');
+                const cardNameError = document.getElementById('card-name-error');
+
+                if (!cardName.value.trim()) {
+                    showError(cardName, cardNameError, "Cardholder name is required");
+                    isValid = false;
+                } else {
+                    clearError(cardName, cardNameError);
+                }
+
+                // Validate expiry date
+                const cardExpiry = document.getElementById('card-expiry');
+                const cardExpiryError = document.getElementById('card-expiry-error');
+
+                if (!cardExpiry.value) {
+                    showError(cardExpiry, cardExpiryError, "Expiry date is required");
+                    isValid = false;
+                } else {
+                    const [month, year] = cardExpiry.value.split('/');
+                    const currentDate = new Date();
+                    const currentYear = currentDate.getFullYear() % 100;
+                    const currentMonth = currentDate.getMonth() + 1;
+
+                    if (!month || !year || month.length !== 2 || year.length !== 2) {
+                        showError(cardExpiry, cardExpiryError, "Please use MM/YY format");
+                        isValid = false;
+                    } else if (parseInt(month) < 1 || parseInt(month) > 12) {
+                        showError(cardExpiry, cardExpiryError, "Please enter a valid month");
+                        isValid = false;
+                    } else if (parseInt(year) < currentYear ||
+                        (parseInt(year) === currentYear && parseInt(month) < currentMonth)) {
+                        showError(cardExpiry, cardExpiryError, "Card has expired");
+                        isValid = false;
+                    } else {
+                        clearError(cardExpiry, cardExpiryError);
+                    }
+                }
+
+                // Validate CVV
+                const cardCvv = document.getElementById('card-cvv');
+                const cardCvvError = document.getElementById('card-cvv-error');
+
+                if (!cardCvv.value) {
+                    showError(cardCvv, cardCvvError, "CVV is required");
+                    isValid = false;
+                } else if (cardCvv.value.length < 3 || cardCvv.value.length > 4) {
+                    showError(cardCvv, cardCvvError, "Please enter a valid CVV");
+                    isValid = false;
+                } else {
+                    clearError(cardCvv, cardCvvError);
+                }
+
+                return isValid;
+            }
+
+            // Fixed Luhn algorithm implementation
+            function luhnCheck(cardNumber) {
+                let sum = 0;
+                let shouldDouble = false;
+
+                // Process digits from right to left
+                for (let i = cardNumber.length - 1; i >= 0; i--) {
+                    let digit = parseInt(cardNumber.charAt(i));
+
+                    if (shouldDouble) {
+                        digit *= 2;
+                        if (digit > 9) {
+                            digit -= 9;
+                        }
+                    }
+
+                    sum += digit;
+                    shouldDouble = !shouldDouble;
+                }
+
+                return (sum % 10) === 0;
+            }
+
+            function showError(input, errorElement, message) {
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+                input.style.animation = 'shake 0.5s';
+
+                // Remove animation after it completes
+                setTimeout(() => {
+                    input.style.animation = '';
+                }, 500);
+            }
+
+            function clearError(input, errorElement) {
+                input.classList.remove('error');
+                errorElement.style.display = 'none';
+            }
+
+            function processPayment() {
+                // Play a subtle click sound
+                if (soundEnabled) {
+                    const clickSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3');
+                    clickSound.volume = 0.3;
+                    clickSound.play();
+                }
+
+                // Simulate payment processing
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                this.disabled = true;
+
+                // Add a slight animation to the button
+                this.style.animation = 'pulse 1s infinite';
+
+                // Simulate API call
+                setTimeout(() => {
+                    // Play success sound if enabled
+                    if (soundEnabled) {
+                        paymentSound.currentTime = 0;
+                        paymentSound.play().catch(e => console.log("Audio play failed:", e));
+                    }
+
+                    // Store payment method in localStorage
+                    localStorage.setItem('luxstay_payment_method', selectedMethod);
+
+                    // Hide payment details and show success message
+                    paymentDetails.forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    paymentSuccess.style.display = 'block';
+
+                    // Animate the success icon
+                    const successIcon = document.querySelector('.payment-success i');
+                    successIcon.style.animation = 'successCheckmark 0.5s ease-in-out';
+
+                    // Redirect to confirmation page
+                    setTimeout(() => {
+                        // redirect to a success page
+                        alert("💳Payment Successful!")
+                        window.location.href = 'success.html';
+
+                    }, 2500);
+                }, 2000);
+            }
+
+            // Auto-select first payment method
+            paymentOptions[0].click();
+        });
+    </script>
+</body>
+
+</html>
